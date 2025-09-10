@@ -1,0 +1,12 @@
+# Dependencies
+# This folder is also large and reinstalled with `npm install`
+node_modules/
+
+# Build output folder for Vite
+dist/
+
+# Log files
+*.log
+
+# Environment variables (just in case you add any later)
+.env*

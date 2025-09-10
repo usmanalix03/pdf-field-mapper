@@ -1,0 +1,299 @@
+/* src/App.css */
+
+/* --- Global Layout & Background Effects --- */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(96px);
+  animation: pulse 8s infinite alternate;
+}
+
+.glow-blue {
+  width: 24rem;
+  height: 24rem;
+  background-color: rgba(59, 130, 246, 0.2);
+  top: 0;
+  left: 0;
+  transform: translate(-25%, -25%);
+}
+
+.glow-indigo {
+  width: 24rem;
+  height: 24rem;
+  background-color: rgba(79, 70, 229, 0.2);
+  bottom: 0;
+  right: 0;
+  transform: translate(25%, 25%);
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+/* --- Header Styles --- */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: white;
+}
+
+.header p {
+  margin-top: 0.5rem;
+  font-size: 1.125rem;
+  color: #9ca3af;
+}
+
+/* --- Uploader View Styles --- */
+.main-content {
+  width: 100%;
+  max-width: 42rem;
+  z-index: 10;
+}
+
+.uploader-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 1rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 16rem;
+  border: 2px dashed #4b5563;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  background-color: rgba(31, 41, 55, 0.2);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.dropzone:hover {
+  background-color: rgba(31, 41, 55, 0.4);
+}
+
+.dropzone input[type="file"] { display: none; }
+
+.upload-button {
+  margin-top: 1.5rem;
+  width: 100%;
+  color: white;
+  background-color: #4f46e5;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  padding: 0.8rem 1.25rem;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-button:hover {
+  background-color: #4338ca;
+  transform: scale(1.02);
+}
+
+.upload-button:disabled {
+  background-color: #374151;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- Mapper & Executive View Layouts --- */
+.mapper-container, .executive-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.mapper-title, .executive-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  color: white;
+}
+
+.mapping-layout, .executive-layout {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  align-items: flex-start;
+}
+
+.mapper-stage {
+  display: inline-block;
+  border: 1px solid #4b5563;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  background-color: white;
+}
+
+.annotations-sidebar {
+  flex-shrink: 0;
+  width: 280px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.annotations-sidebar h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: white;
+}
+
+.annotations-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.annotation-item {
+  background-color: rgba(31, 41, 55, 0.3);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #d1d5db;
+  font-size: 0.875rem;
+}
+
+.annotation-item.interactive {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.annotation-item.interactive:hover {
+  background-color: rgba(55, 65, 81, 0.6);
+}
+
+.save-button {
+  margin-top: 1.5rem;
+  width: 100%;
+  color: white;
+  background-color: #16a34a;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.save-button:hover {
+  background-color: #15803d;
+}
+
+/* --- Document List View Styles --- */
+.document-list-container {
+  width: 100%;
+  max-width: 42rem;
+  z-index: 10;
+}
+
+.document-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.document-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.document-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.document-name { font-weight: 500; color: #e5e7eb; }
+.document-date { font-size: 0.875rem; color: #9ca3af; }
+
+/* --- Shared & Utility Styles --- */
+.message { margin-top: 1rem; text-align: center; font-size: 0.875rem; color: #9ca3af; }
+.error-message { color: #ef4444; text-align: center; font-size: 1.2rem; }
+
+.view-switcher {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+}
+
+.switch-button {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.switch-button:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.delete-button {
+  margin-top: 1.5rem;
+  width: 100%;
+  color: white;
+  background-color: #dc2626; /* red-600 */
+  font-weight: 500;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.delete-button:hover {
+  background-color: #b91c1c; /* red-700 */
+}

@@ -1,0 +1,15 @@
+.env
+node_modules/# Dependencies
+# This folder can be huge and is installed automatically via `npm install`
+node_modules/
+
+# Environment Variables
+# This file contains secret credentials and should NEVER be committed
+.env
+
+# Uploaded Files
+# These are user-generated files and don't belong in the source code
+uploads/
+
+# Log files
+*.log
